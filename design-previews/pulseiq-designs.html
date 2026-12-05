@@ -1,0 +1,980 @@
+<style>
+    #pulseiq-concepts {
+        display: grid;
+        gap: 1.75rem;
+    }
+    #pulseiq-concepts .gallery {
+        display: grid;
+        gap: 0.7rem;
+        min-width: 0;
+    }
+    #pulseiq-concepts .screen {
+        --canvas: light-dark(#f5f7fc, #192031);
+        --paper: light-dark(#fff, #222b40);
+        --ink: light-dark(#182542, #f4f7ff);
+        --sub: light-dark(#52607a, #b8c5dc);
+        --edge: light-dark(#dce4f2, #40506c);
+        --brand: light-dark(#2548a7, #baccff);
+        --soft: light-dark(#e6edff, #303f66);
+        --on-brand: light-dark(#fff, #13234e);
+        --second: light-dark(#ffe7c3, #4a392e);
+        --second-ink: light-dark(#704317, #ffdbab);
+        color: var(--ink);
+        background: var(--canvas);
+        border: 1px solid var(--edge);
+        border-radius: 14px;
+        font-family: system-ui, sans-serif;
+        font-size: 0.93rem;
+        line-height: 1.5;
+        overflow: hidden;
+        min-height: 26rem;
+    }
+    #pulseiq-concepts .screen h2,
+    #pulseiq-concepts .screen h3,
+    #pulseiq-concepts .screen p {
+        margin: 0;
+    }
+    #pulseiq-concepts .screen h2 {
+        color: var(--ink);
+        font-size: clamp(1.55rem, 4vw, 2.75rem);
+        font-weight: 650;
+        line-height: 1.1;
+        letter-spacing: -0.045em;
+    }
+    #pulseiq-concepts .screen h3 {
+        color: var(--ink);
+        font-size: 1rem;
+        font-weight: 650;
+    }
+    #pulseiq-concepts .screen i {
+        display: inline-flex;
+    }
+    #pulseiq-concepts .screen svg {
+        width: 1.05em;
+        height: 1.05em;
+        flex: none;
+    }
+    #pulseiq-concepts .screen ul,
+    #pulseiq-concepts .screen ol {
+        padding: 0;
+        margin: 0;
+        list-style: none;
+    }
+    #pulseiq-concepts .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        background: var(--paper);
+        border-bottom: 1px solid var(--edge);
+        padding: 0.85rem 1.15rem;
+    }
+    #pulseiq-concepts .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 680;
+        letter-spacing: -0.02em;
+    }
+    #pulseiq-concepts .brand i {
+        padding: 0.3rem;
+        color: var(--on-brand);
+        background: var(--brand);
+        border-radius: 0.4rem;
+    }
+    #pulseiq-concepts .cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        align-self: start;
+        justify-self: start;
+        padding: 0.45rem 0.75rem;
+        background: var(--brand);
+        color: var(--on-brand);
+        font-weight: 600;
+        border-radius: 0.45rem;
+    }
+    #pulseiq-concepts .sub {
+        color: var(--sub);
+    }
+    #pulseiq-concepts .eyebrow {
+        color: var(--brand);
+        font-weight: 650;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        font-size: 0.78rem;
+    }
+    #pulseiq-concepts .hero {
+        padding: clamp(1rem, 3.1vw, 2.25rem);
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        gap: clamp(0.8rem, 3vw, 2rem);
+        align-items: center;
+    }
+    #pulseiq-concepts .stack {
+        display: grid;
+        align-content: start;
+        min-width: 0;
+        gap: 0.65rem;
+    }
+    #pulseiq-concepts .duo,
+    #pulseiq-concepts .trio {
+        display: grid;
+        gap: 0.65rem;
+        min-width: 0;
+    }
+    #pulseiq-concepts .duo {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    #pulseiq-concepts .trio {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    #pulseiq-concepts .panel {
+        padding: 0.75rem;
+        background: var(--paper);
+        border: 1px solid var(--edge);
+        border-radius: 0.65rem;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+    #pulseiq-concepts .tint {
+        background: var(--soft);
+        border-color: transparent;
+    }
+    #pulseiq-concepts .warm {
+        background: var(--second);
+        border-color: transparent;
+        color: var(--second-ink);
+    }
+    #pulseiq-concepts .row {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+    #pulseiq-concepts .spread {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.4rem;
+    }
+    #pulseiq-concepts .lines > * {
+        padding: 0.55rem 0;
+        border-bottom: 1px solid var(--edge);
+    }
+    #pulseiq-concepts .lines > :last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+    }
+    #pulseiq-concepts .chip {
+        padding: 0.12rem 0.38rem;
+        border-radius: 0.28rem;
+        background: var(--soft);
+        color: var(--brand);
+        font-weight: 620;
+        font-size: 0.79rem;
+    }
+    #pulseiq-concepts .chip.alert {
+        background: var(--second);
+        color: var(--second-ink);
+    }
+    #pulseiq-concepts .band {
+        padding: 0.85rem 1.15rem;
+        background: var(--paper);
+        border-top: 1px solid var(--edge);
+    }
+    #pulseiq-concepts .steps {
+        counter-reset: stage;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.65rem;
+    }
+    #pulseiq-concepts .steps li {
+        counter-increment: stage;
+        display: grid;
+        gap: 0.35rem;
+        background: var(--paper);
+        padding: 0.75rem;
+        border-block-start: 3px solid var(--brand);
+    }
+    #pulseiq-concepts .steps li::before {
+        content: counter(stage, decimal-leading-zero);
+        color: var(--brand);
+        font-family: monospace;
+        font-size: 0.82rem;
+    }
+    #pulseiq-concepts .ledger {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 0.7rem;
+    }
+    #pulseiq-concepts .book {
+        background: var(--soft);
+        border-inline-start: 0.4rem solid var(--brand);
+    }
+    #pulseiq-concepts .center {
+        padding: 1.5rem 1rem 1rem;
+        text-align: center;
+        max-width: 35rem;
+        margin: auto;
+    }
+    #pulseiq-concepts .center .cta {
+        justify-self: center;
+    }
+    #pulseiq-concepts .screen .feature-grid {
+        padding: 0 clamp(0.8rem, 3vw, 2rem) 1rem;
+    }
+    #pulseiq-concepts .signal {
+        background: radial-gradient(
+            ellipse at top right,
+            var(--second),
+            var(--soft) 78%
+        );
+    }
+    #pulseiq-concepts .signal .panel {
+        border-radius: 0.1rem;
+    }
+    #pulseiq-concepts .utility {
+        --brand: light-dark(#0e6256, #9aebd2);
+        --soft: light-dark(#d8f4ea, #20463f);
+        --canvas: light-dark(#f0faf6, #142d2a);
+        --paper: light-dark(#fff, #1d3a36);
+        --on-brand: light-dark(#fff, #112e27);
+        --edge: light-dark(#cae4da, #3f655d);
+        --ink: light-dark(#183731, #ebfcf5);
+        --sub: light-dark(#496b61, #b9ddd1);
+    }
+    #pulseiq-concepts .editorial {
+        --canvas: light-dark(#faf4e8, #2b2828);
+        --paper: light-dark(#fffdf6, #383030);
+        --ink: light-dark(#292833, #fff0df);
+        --sub: light-dark(#635a58, #dac5b6);
+        --edge: light-dark(#e5dacc, #5f4d48);
+        --brand: light-dark(#8e3e20, #ffbf9f);
+        --on-brand: light-dark(#fff, #422217);
+        --soft: light-dark(#f5dfc5, #553a2d);
+    }
+    #pulseiq-concepts .editorial h2 {
+        font-family: Georgia, serif;
+        font-weight: 500;
+        letter-spacing: -0.035em;
+    }
+    #pulseiq-concepts .orchard {
+        --brand: light-dark(#3a6251, #bee3d0);
+        --soft: light-dark(#e3f1e6, #2d5043);
+        --canvas: light-dark(#f4f7ea, #1d2a28);
+        --second: light-dark(#efedac, #4b4e30);
+        --second-ink: light-dark(#4a4e13, #f0eca5);
+        --on-brand: light-dark(#fff, #203931);
+    }
+    #pulseiq-concepts .plum {
+        --canvas: light-dark(#f8f5fb, #2b2135);
+        --paper: light-dark(#fff, #382a44);
+        --soft: light-dark(#f2e8fb, #52385f);
+        --brand: light-dark(#773b87, #e0acee);
+        --on-brand: light-dark(#fff, #372043);
+        --ink: light-dark(#321f3a, #fff1ff);
+        --sub: light-dark(#6d5976, #dac1df);
+        --edge: light-dark(#e7d7ee, #645274);
+    }
+    #pulseiq-concepts .dash-shell {
+        display: grid;
+        grid-template-columns: 8rem minmax(0, 1fr);
+        min-height: 22rem;
+    }
+    #pulseiq-concepts .dash-nav {
+        border-right: 1px solid var(--edge);
+        background: var(--paper);
+        display: grid;
+        align-content: start;
+        padding: 0.65rem;
+        gap: 0.25rem;
+        color: var(--sub);
+    }
+    #pulseiq-concepts .dash-nav span {
+        padding: 0.28rem 0.32rem;
+    }
+    #pulseiq-concepts .dash-nav strong {
+        padding: 0.28rem 0.32rem;
+        background: var(--soft);
+        color: var(--brand);
+        border-radius: 0.3rem;
+    }
+    #pulseiq-concepts .dash-body {
+        padding: clamp(0.7rem, 2.2vw, 1.25rem);
+        display: grid;
+        align-content: start;
+        gap: 0.7rem;
+        min-width: 0;
+    }
+    #pulseiq-concepts .dash-body h2 {
+        font-size: clamp(1.3rem, 3vw, 2rem);
+    }
+    #pulseiq-concepts .number {
+        color: var(--ink);
+        font-size: 1.75rem;
+        font-weight: 690;
+        line-height: 1.15;
+        font-variant-numeric: tabular-nums;
+    }
+    #pulseiq-concepts .meter {
+        background: var(--soft);
+        height: 0.5rem;
+        border-radius: 0.15rem;
+        overflow: hidden;
+    }
+    #pulseiq-concepts .meter b {
+        display: block;
+        height: 100%;
+        background: var(--brand);
+    }
+    #pulseiq-concepts .date {
+        display: grid;
+        text-align: center;
+        color: var(--brand);
+        background: var(--soft);
+        padding: 0.25rem 0.4rem;
+        min-width: 2.25rem;
+        font-weight: 650;
+        line-height: 1.2;
+    }
+    #pulseiq-concepts .agenda li {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
+        gap: 0.65rem;
+    }
+    #pulseiq-concepts .stream {
+        border-inline-start: 2px solid var(--edge);
+        padding-inline-start: 0.7rem !important;
+    }
+    #pulseiq-concepts .stream li {
+        position: relative;
+    }
+    #pulseiq-concepts .stream li::before {
+        content: '';
+        position: absolute;
+        inset-inline-start: -0.95rem;
+        top: 0.85rem;
+        background: var(--brand);
+        width: 0.42rem;
+        height: 0.42rem;
+        border-radius: 50%;
+    }
+    @media (max-width: 570px) {
+        #pulseiq-concepts .hero,
+        #pulseiq-concepts .ledger {
+            grid-template-columns: 1fr;
+        }
+        #pulseiq-concepts .dash-shell {
+            grid-template-columns: 1fr;
+        }
+        #pulseiq-concepts .dash-nav {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-auto-flow: row;
+            border-right: 0;
+            border-bottom: 1px solid var(--edge);
+            padding: 0.4rem;
+        }
+        #pulseiq-concepts .screen {
+            min-height: 35rem;
+        }
+    }
+    @media (max-width: 395px) {
+        #pulseiq-concepts .trio,
+        #pulseiq-concepts .steps {
+            grid-template-columns: 1fr;
+        }
+        #pulseiq-concepts .screen {
+            min-height: 42rem;
+        }
+    }
+</style>
+<div id="pulseiq-concepts">
+    <section class="gallery" aria-labelledby="concept-home">
+        <h2 id="concept-home">Home page</h2>
+        <div class="viz-carousel" aria-label="Five PulseIQ home-page designs">
+            <section
+                class="screen editorial"
+                data-variant="Field Guide"
+                aria-label="Field Guide home page"
+            >
+                <div class="top">
+                    <span class="brand"
+                        ><i data-lucide="activity" aria-hidden="true"></i
+                        >PulseIQ</span
+                    ><span class="sub">Sign in</span>
+                </div>
+                <div class="hero">
+                    <div class="stack">
+                        <p class="eyebrow">Quality management</p>
+                        <h2>Good procedures deserve a better home.</h2>
+                        <p class="sub">
+                            Publish the right revision, know who has read it,
+                            and keep a record of every change.
+                        </p>
+                        <span class="cta"
+                            >Open workspace
+                            <i data-lucide="arrow-right" aria-hidden="true"></i
+                        ></span>
+                    </div>
+                    <div class="ledger">
+                        <div class="panel book stack">
+                            <p class="eyebrow">SOP-017</p>
+                            <h3>Equipment inspection</h3>
+                            <p class="sub">Revision 03</p>
+                            <span class="chip">Controlled copy</span>
+                        </div>
+                        <div class="panel stack">
+                            <h3>Revision record</h3>
+                            <ul class="lines">
+                                <li>Draft uploaded</li>
+                                <li>Independently approved</li>
+                                <li>Released to staff</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="band spread">
+                    <strong>Document control</strong
+                    ><span>Revisions · Approvals · Distribution</span>
+                </div>
+            </section>
+            <section
+                class="screen utility"
+                data-variant="Runway"
+                aria-label="Runway home page"
+                hidden
+            >
+                <div class="top">
+                    <span class="brand"
+                        ><i data-lucide="activity" aria-hidden="true"></i
+                        >PulseIQ</span
+                    ><span class="sub">Sign in</span>
+                </div>
+                <div class="center stack">
+                    <p class="eyebrow">Quality workflows</p>
+                    <h2>From issue to verified fix.</h2>
+                    <p class="sub">
+                        Track who owns the next action and what proves the fix
+                        worked.
+                    </p>
+                    <span class="cta"
+                        >Open workspace
+                        <i data-lucide="arrow-right" aria-hidden="true"></i
+                    ></span>
+                </div>
+                <ol class="steps feature-grid">
+                    <li>
+                        <h3>Report</h3>
+                        <p class="sub">
+                            Capture what happened and contain the issue.
+                        </p>
+                    </li>
+                    <li>
+                        <h3>Resolve</h3>
+                        <p class="sub">
+                            Assign corrective and preventive actions.
+                        </p>
+                    </li>
+                    <li>
+                        <h3>Verify</h3>
+                        <p class="sub">Check the evidence before closing.</p>
+                    </li>
+                </ol>
+            </section>
+            <section
+                class="screen"
+                data-variant="Register Atlas"
+                aria-label="Register Atlas home page"
+                hidden
+            >
+                <div class="top">
+                    <span class="brand"
+                        ><i data-lucide="activity" aria-hidden="true"></i
+                        >PulseIQ</span
+                    ><span class="cta">Sign in</span>
+                </div>
+                <div class="hero">
+                    <div class="stack">
+                        <p class="eyebrow">Quality workspace</p>
+                        <h2>One place for every quality record.</h2>
+                        <p class="sub">
+                            Find the register you need and pick up where your
+                            team left off.
+                        </p>
+                    </div>
+                    <div class="duo" aria-label="Workspace registers">
+                        <div class="panel tint stack">
+                            <i data-lucide="files" aria-hidden="true"></i>
+                            <h3>Documents</h3>
+                            <p class="sub">Current copies</p>
+                        </div>
+                        <div class="panel stack">
+                            <i
+                                data-lucide="clipboard-check"
+                                aria-hidden="true"
+                            ></i>
+                            <h3>Audits</h3>
+                            <p class="sub">Checks and findings</p>
+                        </div>
+                        <div class="panel stack">
+                            <i
+                                data-lucide="shield-alert"
+                                aria-hidden="true"
+                            ></i>
+                            <h3>Risk</h3>
+                            <p class="sub">Reviews and mitigation</p>
+                        </div>
+                        <div class="panel warm stack">
+                            <i data-lucide="wrench" aria-hidden="true"></i>
+                            <h3>Assets</h3>
+                            <p>Service and calibration</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="band row">
+                    <span>People and training</span><span>·</span
+                    ><span>Suppliers</span><span>·</span><span>Customers</span>
+                </div>
+            </section>
+            <section
+                class="screen orchard"
+                data-variant="Shop Floor"
+                aria-label="Shop Floor home page"
+                hidden
+            >
+                <div class="top">
+                    <span class="brand"
+                        ><i data-lucide="activity" aria-hidden="true"></i
+                        >PulseIQ</span
+                    ><span class="sub">Sign in</span>
+                </div>
+                <div class="hero signal">
+                    <div class="stack">
+                        <p class="eyebrow">Equipment and procedures</p>
+                        <h2>Know what’s ready before work starts.</h2>
+                        <p class="sub">
+                            Check the current procedure, equipment status, and
+                            training needed for the job.
+                        </p>
+                        <span class="cta"
+                            >Open workspace
+                            <i data-lucide="arrow-right" aria-hidden="true"></i
+                        ></span>
+                    </div>
+                    <div class="stack" aria-label="Example work checks">
+                        <div class="panel spread">
+                            <span
+                                ><i
+                                    data-lucide="file-check"
+                                    aria-hidden="true"
+                                ></i>
+                                Inspection procedure</span
+                            ><span class="chip">Rev 03 current</span>
+                        </div>
+                        <div class="panel spread">
+                            <span
+                                ><i data-lucide="gauge" aria-hidden="true"></i>
+                                Digital torque wrench</span
+                            ><span class="chip alert">On hold</span>
+                        </div>
+                        <div class="panel spread">
+                            <span
+                                ><i
+                                    data-lucide="graduation-cap"
+                                    aria-hidden="true"
+                                ></i>
+                                Gauge handling</span
+                            ><span class="chip">Training verified</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="band">
+                    Current copies · Service history · Verified qualifications
+                </div>
+            </section>
+            <section
+                class="screen plum"
+                data-variant="Evidence Ledger"
+                aria-label="Evidence Ledger home page"
+                hidden
+            >
+                <div class="top">
+                    <span class="brand"
+                        ><i data-lucide="activity" aria-hidden="true"></i
+                        >PulseIQ</span
+                    ><span class="cta">Sign in</span>
+                </div>
+                <div class="hero">
+                    <div class="stack">
+                        <p class="eyebrow">Connected audit evidence</p>
+                        <h2>Follow the evidence across every handoff.</h2>
+                        <p class="sub">
+                            Trace a checklist finding to its NCR, corrective
+                            action, and effectiveness decision.
+                        </p>
+                    </div>
+                    <div class="panel stack">
+                        <div class="spread">
+                            <h3>Receiving inspection audit</h3>
+                            <span class="chip">AUD-0024</span>
+                        </div>
+                        <ol class="lines stream">
+                            <li>
+                                <strong>Finding</strong><br /><span class="sub"
+                                    >Batch sign-off missing</span
+                                >
+                            </li>
+                            <li>
+                                <strong>NCR-0042</strong><br /><span class="sub"
+                                    >Checklist updated and training
+                                    assigned</span
+                                >
+                            </li>
+                            <li>
+                                <strong>Effectiveness verified</strong
+                                ><br /><span class="sub"
+                                    >Three later batches signed correctly</span
+                                >
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </section>
+    <section class="gallery" aria-labelledby="concept-dashboard">
+        <h2 id="concept-dashboard">Dashboard</h2>
+        <div class="viz-carousel" aria-label="Five PulseIQ dashboard designs">
+            <section
+                class="screen utility"
+                data-variant="Action Desk"
+                aria-label="Action Desk dashboard"
+            >
+                <div class="top">
+                    <span class="brand"
+                        ><i data-lucide="activity" aria-hidden="true"></i
+                        >PulseIQ</span
+                    ><span class="sub">Sample data</span>
+                </div>
+                <div class="dash-shell">
+                    <nav class="dash-nav" aria-label="Sample navigation">
+                        <strong>My work</strong><span>Documents</span
+                        ><span>NCR and CAPA</span><span>Training</span>
+                    </nav>
+                    <div class="dash-body">
+                        <h2>My work</h2>
+                        <div class="panel warm spread">
+                            <strong>2 overdue assignments</strong
+                            ><span>Oldest due 8 Jun</span>
+                        </div>
+                        <div class="panel">
+                            <h3>Priority queue</h3>
+                            <ol class="lines">
+                                <li class="spread">
+                                    <span
+                                        ><strong
+                                            >Review inspection procedure</strong
+                                        ><br /><span class="sub"
+                                            >Document review · SOP-017</span
+                                        ></span
+                                    ><span class="chip alert">Overdue</span>
+                                </li>
+                                <li class="spread">
+                                    <span
+                                        ><strong
+                                            >Verify intake checklist fix</strong
+                                        ><br /><span class="sub"
+                                            >Effectiveness check ·
+                                            NCR-0042</span
+                                        ></span
+                                    ><span class="chip alert">Overdue</span>
+                                </li>
+                                <li class="spread">
+                                    <span
+                                        ><strong
+                                            >Submit gauge training
+                                            evidence</strong
+                                        ><br /><span class="sub"
+                                            >Training assignment</span
+                                        ></span
+                                    ><span class="chip">Due 16 Jun</span>
+                                </li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section
+                class="screen"
+                data-variant="Quality Brief"
+                aria-label="Quality Brief dashboard"
+                hidden
+            >
+                <div class="top">
+                    <span class="brand"
+                        ><i data-lucide="activity" aria-hidden="true"></i
+                        >PulseIQ</span
+                    ><span class="sub">Sample data · Last 30 days</span>
+                </div>
+                <div class="dash-shell">
+                    <nav class="dash-nav" aria-label="Sample navigation">
+                        <strong>Overview</strong><span>Reports</span
+                        ><span>Audits</span><span>Risks</span>
+                    </nav>
+                    <div class="dash-body">
+                        <h2>Quality brief</h2>
+                        <div class="trio">
+                            <div class="panel tint">
+                                <span class="number">18</span>
+                                <p>Open NCRs</p>
+                            </div>
+                            <div class="panel">
+                                <span class="number">12</span>
+                                <p>Revisions published</p>
+                            </div>
+                            <div class="panel warm">
+                                <span class="number">3</span>
+                                <p>Overdue audits</p>
+                            </div>
+                        </div>
+                        <div class="panel stack">
+                            <h3>NCRs closed by week</h3>
+                            <div
+                                class="duo"
+                                aria-label="Week one: 4, week two: 6, week three: 8, week four: 5"
+                            >
+                                <div>
+                                    Week 1 · 4
+                                    <div class="meter" aria-hidden="true">
+                                        <b style="width: 50%"></b>
+                                    </div>
+                                </div>
+                                <div>
+                                    Week 2 · 6
+                                    <div class="meter" aria-hidden="true">
+                                        <b style="width: 75%"></b>
+                                    </div>
+                                </div>
+                                <div>
+                                    Week 3 · 8
+                                    <div class="meter" aria-hidden="true">
+                                        <b style="width: 100%"></b>
+                                    </div>
+                                </div>
+                                <div>
+                                    Week 4 · 5
+                                    <div class="meter" aria-hidden="true">
+                                        <b style="width: 63%"></b>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section
+                class="screen editorial"
+                data-variant="Register Desk"
+                aria-label="Register Desk dashboard"
+                hidden
+            >
+                <div class="top">
+                    <span class="brand"
+                        ><i data-lucide="activity" aria-hidden="true"></i
+                        >PulseIQ</span
+                    ><span class="sub">Sample data</span>
+                </div>
+                <div class="dash-body">
+                    <div class="spread">
+                        <h2>Workspace registers</h2>
+                        <span class="chip">Quality team</span>
+                    </div>
+                    <div class="duo">
+                        <div class="panel tint">
+                            <h3>Quality operations</h3>
+                            <ul class="lines">
+                                <li class="spread">
+                                    <span>Document control</span
+                                    ><span>64 documents</span>
+                                </li>
+                                <li class="spread">
+                                    <span>NCR and CAPA</span
+                                    ><span>18 open</span>
+                                </li>
+                                <li class="spread">
+                                    <span>Audits</span><span>5 scheduled</span>
+                                </li>
+                                <li class="spread">
+                                    <span>Risk register</span
+                                    ><span>9 open</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="panel">
+                            <h3>People and operations</h3>
+                            <ul class="lines">
+                                <li class="spread">
+                                    <span>Training</span
+                                    ><span>12 assigned</span>
+                                </li>
+                                <li class="spread">
+                                    <span>Assets</span><span>2 on hold</span>
+                                </li>
+                                <li class="spread">
+                                    <span>Suppliers</span
+                                    ><span>14 approved</span>
+                                </li>
+                                <li class="spread">
+                                    <span>Customers</span
+                                    ><span>3 complaints</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="panel spread">
+                        <strong>Recent records</strong
+                        ><span class="sub"
+                            >SOP-017 Equipment inspection · AUD-0024 Receiving
+                            inspection</span
+                        >
+                    </div>
+                </div>
+            </section>
+            <section
+                class="screen orchard"
+                data-variant="Due Dates"
+                aria-label="Due Dates dashboard"
+                hidden
+            >
+                <div class="top">
+                    <span class="brand"
+                        ><i data-lucide="activity" aria-hidden="true"></i
+                        >PulseIQ</span
+                    ><span class="sub">Sample data · 15–21 June</span>
+                </div>
+                <div class="dash-shell">
+                    <nav class="dash-nav" aria-label="Sample navigation">
+                        <strong>Schedule</strong><span>Audits</span
+                        ><span>Training</span><span>Assets</span>
+                    </nav>
+                    <div class="dash-body">
+                        <h2>This week in quality</h2>
+                        <div class="duo">
+                            <div class="panel warm stack">
+                                <h3>Overdue from last week</h3>
+                                <p>Gauge handling renewal</p>
+                                <p class="sub">Training · Due 12 Jun</p>
+                            </div>
+                            <div class="panel tint stack">
+                                <h3>Friday handoff</h3>
+                                <p>2 audit findings need NCRs</p>
+                                <p class="sub">Receiving inspection audit</p>
+                            </div>
+                        </div>
+                        <ol
+                            class="panel lines agenda"
+                            aria-label="Upcoming work"
+                        >
+                            <li>
+                                <span class="date">MON<br />15</span
+                                ><span
+                                    ><strong>Returns process audit</strong
+                                    ><br /><span class="sub"
+                                        >Audit · Warehouse</span
+                                    ></span
+                                >
+                            </li>
+                            <li>
+                                <span class="date">WED<br />17</span
+                                ><span
+                                    ><strong>Digital torque wrench</strong
+                                    ><br /><span class="sub"
+                                        >Calibration · Inspection bay</span
+                                    ></span
+                                >
+                            </li>
+                            <li>
+                                <span class="date">FRI<br />19</span
+                                ><span
+                                    ><strong>Component supplier</strong
+                                    ><br /><span class="sub"
+                                        >Supplier approval review</span
+                                    ></span
+                                >
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+            <section
+                class="screen plum"
+                data-variant="Team Handoffs"
+                aria-label="Team Handoffs dashboard"
+                hidden
+            >
+                <div class="top">
+                    <span class="brand"
+                        ><i data-lucide="activity" aria-hidden="true"></i
+                        >PulseIQ</span
+                    ><span class="sub">Sample data · Activity this week</span>
+                </div>
+                <div class="dash-shell">
+                    <nav class="dash-nav" aria-label="Sample navigation">
+                        <strong>Activity</strong><span>Document inbox</span
+                        ><span>NCR and CAPA</span><span>Customers</span>
+                    </nav>
+                    <div class="dash-body">
+                        <h2>Team handoffs</h2>
+                        <div class="duo">
+                            <div class="panel stack">
+                                <h3>Recent activity</h3>
+                                <ol class="lines stream">
+                                    <li>
+                                        <strong
+                                            >Inspection procedure
+                                            published</strong
+                                        ><br /><span class="sub"
+                                            >SOP-017 · Today</span
+                                        >
+                                    </li>
+                                    <li>
+                                        <strong>Supplier defect raised</strong
+                                        ><br /><span class="sub"
+                                            >NCR-0042 · Yesterday</span
+                                        >
+                                    </li>
+                                    <li>
+                                        <strong>Internal audit completed</strong
+                                        ><br /><span class="sub"
+                                            >AUD-0024 · Monday</span
+                                        >
+                                    </li>
+                                </ol>
+                            </div>
+                            <div class="panel tint stack">
+                                <h3>Waiting on you</h3>
+                                <p>
+                                    <strong>1 document acknowledgment</strong
+                                    ><br /><span class="sub"
+                                        >Equipment inspection · Revision
+                                        03</span
+                                    >
+                                </p>
+                                <p>
+                                    <strong>1 complaint response</strong
+                                    ><br /><span class="sub"
+                                        >CUS-0018 · Due tomorrow</span
+                                    >
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </section>
+</div>
