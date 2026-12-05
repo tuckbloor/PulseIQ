@@ -61,6 +61,6 @@ class WorkflowDeadlines
             $first->unionAll($item);
         }
 
-        return $first->orderBy('due_on')->orderBy('label')->orderBy('work_id')->limit(8)->get()->all();
+        return array_values($first->orderBy('due_on')->orderBy('label')->orderBy('work_id')->limit(8)->get()->all());
     }
 }

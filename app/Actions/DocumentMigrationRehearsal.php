@@ -30,7 +30,7 @@ class DocumentMigrationRehearsal
             throw new RuntimeException('Use at most 250 files, with a 2 MB limit per file.');
         }
 
-        $report = $this->preview->inspect(new UploadedFile($register, 'register.csv', test: true), $files->values()->all(), checkExisting: false);
+        $report = $this->preview->inspect(new UploadedFile($register, 'register.csv', test: true), array_values($files->all()), checkExisting: false);
         if ($report['blocked'] > 0) {
             $first = collect($report['rows'])->first(fn (array $row): bool => $row['issues'] !== []);
             throw new RuntimeException("Register has {$report['blocked']} blocked revision(s). Record {$first['record']}: ".implode(' ', $first['issues']));

@@ -99,6 +99,7 @@ class OllamaModels
 
     /** @param array<string, mixed> $context
      * @param  array<string, mixed>  $schema
+     * @return array<array-key, mixed>|null
      */
     public function answer(string $model, string $instructions, array $context, array $schema): ?array
     {

@@ -70,9 +70,9 @@ class DocumentSearchController extends Controller
             'total' => DocumentRevision::query()->where('status', 'published')->count(),
             'ready' => (clone $indexed)->where('indexed.status', 'ready')->count(),
             'failed' => (clone $indexed)->where('indexed.status', 'failed')->count(),
-            'examples' => $indexed->where('indexed.status', 'failed')
+            'examples' => array_values($indexed->where('indexed.status', 'failed')
                 ->join('controlled_documents as document', 'document.id', '=', 'revision.controlled_document_id')
-                ->orderBy('document.code')->limit(8)->get(['document.code', 'indexed.message'])->all(),
+                ->orderBy('document.code')->limit(8)->get(['document.code', 'indexed.message'])->all()),
             'engine' => DB::getDriverName() === 'pgsql' ? 'PostgreSQL / pgvector' : 'SQLite / local vector search',
         ];
     }

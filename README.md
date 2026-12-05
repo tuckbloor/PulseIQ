@@ -59,25 +59,25 @@ For ongoing development, `composer dev` is an alternative that starts Laravel, t
 
 ## 2. Find your way around
 
-| Area | What you do there |
-| --- | --- |
-| **Dashboard** | See recent activity, your outstanding work, reminders and admin escalations. |
-| **Document inbox** | Open review, publication and acknowledgment notifications and mark them read. |
-| **Document control** | Upload, revise, approve, publish and distribute controlled files. |
-| **Document search** | Find passages in current published documents you may access. |
-| **Ask PulseIQ** | Ask a question and check the quote and exact revision cited in the answer. |
-| **NCR and CAPA** | Record non-conformances, investigate, assign actions and verify effectiveness. |
-| **Audits** | Schedule audits, answer checklists, raise findings and close completed audits. |
-| **Risk register** | Assess risk, assign mitigations and record residual risk. |
-| **People and training** | Assign training or qualifications, submit evidence and verify completion. |
-| **Assets** | Track equipment, calibration, inspection and maintenance work. |
-| **Suppliers** | Record supplier assessments, reviews, performance and defects. |
-| **Customers** | Record feedback, responses and complaints linked to corrective action. |
-| **Reports** | Review period activity and current workloads, drill into records and export evidence. |
-| **Users and roles** | Assign quality access to registered users. |
-| **AI settings** | Choose, test, download and save local Ollama models. |
-| **Migration preview** | Check a normalized document register and matching original files before a migration. |
-| **Workflow settings** | Configure default deadlines, eligible approval roles and escalation thresholds. |
+| Area                    | What you do there                                                                     |
+| ----------------------- | ------------------------------------------------------------------------------------- |
+| **Dashboard**           | See recent activity, your outstanding work, reminders and admin escalations.          |
+| **Document inbox**      | Open review, publication and acknowledgment notifications and mark them read.         |
+| **Document control**    | Upload, revise, approve, publish and distribute controlled files.                     |
+| **Document search**     | Find passages in current published documents you may access.                          |
+| **Ask PulseIQ**         | Ask a question and check the quote and exact revision cited in the answer.            |
+| **NCR and CAPA**        | Record non-conformances, investigate, assign actions and verify effectiveness.        |
+| **Audits**              | Schedule audits, answer checklists, raise findings and close completed audits.        |
+| **Risk register**       | Assess risk, assign mitigations and record residual risk.                             |
+| **People and training** | Assign training or qualifications, submit evidence and verify completion.             |
+| **Assets**              | Track equipment, calibration, inspection and maintenance work.                        |
+| **Suppliers**           | Record supplier assessments, reviews, performance and defects.                        |
+| **Customers**           | Record feedback, responses and complaints linked to corrective action.                |
+| **Reports**             | Review period activity and current workloads, drill into records and export evidence. |
+| **Users and roles**     | Assign quality access to registered users.                                            |
+| **AI settings**         | Choose, test, download and save local Ollama models.                                  |
+| **Migration preview**   | Check a normalized document register and matching original files before a migration.  |
+| **Workflow settings**   | Configure default deadlines, eligible approval roles and escalation thresholds.       |
 
 The sidebar reflects your role. **Admin** manages quality workflows and settings. **Author** creates documents and manages their own. **Reviewer** can act on assigned reviews and other assigned work. **Reader** can open distributed documents and complete work assigned to them. A registered account awaiting a role has limited workspace access. Admins use **Administration → Users and roles** to make changes.
 
@@ -238,26 +238,26 @@ The command prints the private rehearsal folder and counts. Check `reconciliatio
 
 Keep each site's database, private files and application key for that site together. The local configuration uses SQLite and saves original files under `storage/app/private/controlled-documents`. Keep the application key and environment configuration in the site's secure configuration backup.
 
-| Command | Purpose |
-| --- | --- |
-| `php artisan quality:readiness` | Checks production configuration, SQLite connectivity, private storage and backup settings. |
-| `php artisan quality:recovery` | Creates a verified private SQLite and controlled-file backup ZIP. |
-| `php artisan quality:recovery --verify=BACKUP.zip` | Checks a ZIP in the private backup directory. Replace the example filename with the actual backup name. |
-| `php artisan quality:recovery --restore=BACKUP.zip` | Restores into a fresh private folder and verifies the database and files. It leaves the running installation in place. |
-| `php artisan schedule:list` | Shows scheduled tasks. Enable `QUALITY_SCHEDULED_BACKUPS` and run Laravel's scheduler on the site host to execute scheduled backups. |
+| Command                                             | Purpose                                                                                                                              |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `php artisan quality:readiness`                     | Checks production configuration, SQLite connectivity, private storage and backup settings.                                           |
+| `php artisan quality:recovery`                      | Creates a verified private SQLite and controlled-file backup ZIP.                                                                    |
+| `php artisan quality:recovery --verify=BACKUP.zip`  | Checks a ZIP in the private backup directory. Replace the example filename with the actual backup name.                              |
+| `php artisan quality:recovery --restore=BACKUP.zip` | Restores into a fresh private folder and verifies the database and files. It leaves the running installation in place.               |
+| `php artisan schedule:list`                         | Shows scheduled tasks. Enable `QUALITY_SCHEDULED_BACKUPS` and run Laravel's scheduler on the site host to execute scheduled backups. |
 
 Before a site release, confirm HTTPS, worker and scheduler services, and a recovery test on the target host. Have the quality team run a document change, a real audit finding through CAPA, and a management review. If Q-Pulse history is needed at launch, obtain sign-off on the real export and its reconciliation separately.
 
 ## Troubleshooting
 
-| What you see | What to check |
-| --- | --- |
-| **Site can't be reached** | Check the terminal that starts the web server. Open the address it prints. If dependencies are installed but the interface is missing, run `npm run build` from the project folder. |
-| **I can sign in but can't see the workspace** | Ask a PulseIQ admin to assign a role under **Users and roles**. |
-| **A draft is missing from search** | Finish review and publication. Drafts and superseded revisions are excluded from the live search index. |
-| **The index count isn't moving** | Check that the queue worker and Ollama are running and that the embedding model is saved. Refresh **Index status** and inspect any recorded failure. |
-| **A PDF has no searchable text** | Check for selectable text. Use OCR for scanned pages and confirm the site's PDF extractor is configured. |
-| **Ask PulseIQ has no answer** | Check that the relevant approved revision is indexed and visible to your account. Try its exact document code in **Document search**. |
-| **Migration preview flags a code already in use** | Verify whether it is an existing document or a duplicate. Review the conflict before proceeding with an import. |
+| What you see                                      | What to check                                                                                                                                                                       |
+| ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Site can't be reached**                         | Check the terminal that starts the web server. Open the address it prints. If dependencies are installed but the interface is missing, run `npm run build` from the project folder. |
+| **I can sign in but can't see the workspace**     | Ask a PulseIQ admin to assign a role under **Users and roles**.                                                                                                                     |
+| **A draft is missing from search**                | Finish review and publication. Drafts and superseded revisions are excluded from the live search index.                                                                             |
+| **The index count isn't moving**                  | Check that the queue worker and Ollama are running and that the embedding model is saved. Refresh **Index status** and inspect any recorded failure.                                |
+| **A PDF has no searchable text**                  | Check for selectable text. Use OCR for scanned pages and confirm the site's PDF extractor is configured.                                                                            |
+| **Ask PulseIQ has no answer**                     | Check that the relevant approved revision is indexed and visible to your account. Try its exact document code in **Document search**.                                               |
+| **Migration preview flags a code already in use** | Verify whether it is an existing document or a duplicate. Review the conflict before proceeding with an import.                                                                     |
 
 For local troubleshooting, Laravel logs are under `storage/logs`. For engineering checks, run `php artisan test --compact` and `npm run types:check` from the project folder.

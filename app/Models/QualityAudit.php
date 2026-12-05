@@ -8,7 +8,9 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Carbon;
 
+/** @property Carbon|null $closed_at */
 #[Fillable(['title', 'scope', 'scheduled_on', 'auditor_id', 'auditor_name', 'closed_by', 'closed_by_name', 'closed_at'])]
 class QualityAudit extends Model
 {

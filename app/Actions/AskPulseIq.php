@@ -103,7 +103,9 @@ class AskPulseIq
         return $answer;
     }
 
-    /** @param list<int> $revisionIds */
+    /** @param list<int> $revisionIds
+     * @phpstan-impure The database can change during the Ollama request.
+     */
     private function canReadAll(User $user, array $revisionIds): bool
     {
         $current = $user->fresh();

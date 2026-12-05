@@ -170,16 +170,24 @@ class QualityRecovery
     {
         $pdo = new PDO('sqlite:'.$database);
         $pdo->exec('PRAGMA query_only = ON');
-        if ($pdo->query('PRAGMA integrity_check')->fetchAll(PDO::FETCH_COLUMN) !== ['ok']
-            || $pdo->query('PRAGMA foreign_key_check')->fetch() !== false) {
+        $integrity = $pdo->query('PRAGMA integrity_check');
+        $foreignKeys = $pdo->query('PRAGMA foreign_key_check');
+        if ($integrity === false || $foreignKeys === false
+            || $integrity->fetchAll(PDO::FETCH_COLUMN) !== ['ok'] || $foreignKeys->fetch() !== false) {
             throw new RuntimeException('The backup database failed integrity or foreign-key verification.');
         }
 
-        $paths = $pdo->query('SELECT DISTINCT path FROM document_revisions ORDER BY path')->fetchAll(PDO::FETCH_COLUMN);
-        foreach ($paths as $path) {
+        $documents = $pdo->query('SELECT DISTINCT path FROM document_revisions ORDER BY path');
+        if ($documents === false) {
+            throw new RuntimeException('The backup document register could not be read.');
+        }
+
+        $paths = [];
+        foreach ($documents->fetchAll(PDO::FETCH_COLUMN) as $path) {
             if (! is_string($path) || ! preg_match('~\Acontrolled-documents/[a-zA-Z0-9][a-zA-Z0-9._-]*\z~', $path)) {
                 throw new RuntimeException('A controlled document has an invalid storage path.');
             }
+            $paths[] = $path;
         }
 
         return $paths;

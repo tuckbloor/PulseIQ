@@ -63,7 +63,7 @@ class DocumentController extends Controller
     public function store(Request $request): RedirectResponse
     {
         Gate::authorize('create', ControlledDocument::class);
-        $data = $this->validateNewDocument($request, $this->revisionRules());
+        $data = $this->validateNewDocument($request);
 
         $document = $this->workflow->create($request->user(), $data['code'], $data['title'], $data['file'], $data['summary']);
 
@@ -84,7 +84,7 @@ class DocumentController extends Controller
             throw ValidationException::withMessages(['file' => 'Choose an embedding model in AI settings before bulk uploading.']);
         }
 
-        $data = $this->validateNewDocument($request, $this->revisionRules());
+        $data = $this->validateNewDocument($request);
 
         try {
             $text->extract($data['file']->getPathname(), $data['file']->getClientOriginalName());
@@ -97,18 +97,28 @@ class DocumentController extends Controller
         return response()->json(['id' => $document->id], 201);
     }
 
-    /** @param array<string, list<string|File>> $rules
-     * @return array{code: string, title: string, summary: string, file: UploadedFile}
-     */
-    private function validateNewDocument(Request $request, array $rules): array
+    /** @return array{code: string, title: string, summary: string, file: UploadedFile} */
+    private function validateNewDocument(Request $request): array
     {
         $request->merge(['code' => $request->string('code')->upper()->toString()]);
 
-        return $request->validate([
+        $request->validate([
             'code' => ['required', 'string', 'max:40', 'regex:/^[A-Z0-9]+(?:[._-][A-Z0-9]+)*$/', Rule::unique(ControlledDocument::class)],
             'title' => ['required', 'string', 'max:200'],
-            ...$rules,
+            ...$this->revisionRules(),
         ]);
+
+        $file = $request->file('file');
+        if (! $file instanceof UploadedFile) {
+            throw ValidationException::withMessages(['file' => 'Choose a document file.']);
+        }
+
+        return [
+            'code' => $request->string('code')->toString(),
+            'title' => $request->string('title')->toString(),
+            'summary' => $request->string('summary')->toString(),
+            'file' => $file,
+        ];
     }
 
     public function show(Request $request, ControlledDocument $document): Response

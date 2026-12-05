@@ -17,12 +17,13 @@ class QualityReport
      */
     public function metrics(CarbonImmutable $from, CarbonImmutable $to, string $today): array
     {
-        $metrics = $this->queries($from, $to, $today);
+        $metrics = [];
 
-        foreach ($metrics as &$groups) {
-            foreach ($groups as &$group) {
-                $group = array_map(fn (Query|Builder $query): int => $query->count(), $group);
-            }
+        foreach ($this->queries($from, $to, $today) as $module => $groups) {
+            $metrics[$module] = [
+                'activity' => array_map(fn (Query $query): int => $query->count(), $groups['activity']),
+                'workload' => array_map(fn (Query $query): int => $query->count(), $groups['workload']),
+            ];
         }
 
         return $metrics;
@@ -32,9 +33,11 @@ class QualityReport
     {
         $groups = $this->queries($from, $to, $today)[$module] ?? [];
         $query = $groups['activity'][$metric] ?? $groups['workload'][$metric] ?? abort(404);
-        $query = $query instanceof Builder ? $query->toBase() : $query;
-
-        $table = explode(' ', $query->from)[0];
+        $sourceTable = $query->from;
+        if (! is_string($sourceTable)) {
+            throw new \LogicException('Report queries must select from a named table.');
+        }
+        $table = explode(' ', $sourceTable)[0];
         $source = $table === 'document_distributions' ? 'assignment' : $table;
         $query = DB::query()->fromSub($query->select("$source.*"), 'record');
 
@@ -63,7 +66,7 @@ class QualityReport
             ->orderByDesc('record.id');
     }
 
-    /** @return array<string, array{activity: array<string, Query|Builder>, workload: array<string, Query|Builder>}> */
+    /** @return array<string, array{activity: array<string, Query>, workload: array<string, Query>}> */
     private function queries(CarbonImmutable $from, CarbonImmutable $to, string $today): array
     {
         $during = fn (string $table, string $column): Query => $this->between($table, $column, $from, $to);
@@ -121,10 +124,10 @@ class QualityReport
                 ],
                 'workload' => [
                     'Assignments overdue' => TrainingRecord::query()->where('status', 'assigned')->where('due_on', '<', $today)
-                        ->whereDoesntHave('revision', fn (Builder $query) => $query->where('status', 'superseded')),
+                        ->whereDoesntHave('revision', fn (Builder $query) => $query->where('status', 'superseded'))->toBase(),
                     'Expired or superseded records' => TrainingRecord::query()->where(fn (Builder $query) => $query
                         ->where(fn (Builder $verified) => $verified->where('status', 'verified')->where('expires_on', '<', $today))
-                        ->orWhereHas('revision', fn (Builder $revision) => $revision->where('status', 'superseded'))),
+                        ->orWhereHas('revision', fn (Builder $revision) => $revision->where('status', 'superseded')))->toBase(),
                 ],
             ],
             'assets' => [
@@ -137,7 +140,7 @@ class QualityReport
                     'Equipment on hold' => QualityAsset::query()->where(fn (Builder $query) => $query
                         ->whereHas('latestCalibration', fn (Builder $result) => $result->where('outcome', 'failed'))
                         ->orWhereHas('latestInspection', fn (Builder $result) => $result->where('outcome', 'failed'))
-                        ->orWhereHas('latestMaintenance', fn (Builder $result) => $result->where('outcome', 'failed'))),
+                        ->orWhereHas('latestMaintenance', fn (Builder $result) => $result->where('outcome', 'failed')))->toBase(),
                     'Services overdue' => DB::table('asset_services')->whereNull('completed_at')->where('due_on', '<', $today),
                 ],
             ],

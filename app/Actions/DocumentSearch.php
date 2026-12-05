@@ -133,10 +133,10 @@ class DocumentSearch
         $passages->selectRaw("$exactCodeBonus AS exact_bonus", $tokens);
 
         $rows = DB::getDriverName() === 'pgsql'
-            ? $this->postgresResults($passages, $vector, $exactCodeBonus, $tokens)
+            ? $this->postgresResults($passages, $vector)
             : $this->localResults($passages, $vector);
 
-        return array_map(fn (object $row): array => [
+        return array_map(fn (\stdClass $row): array => [
             'document_id' => (int) $row->document_id,
             'revision_id' => (int) $row->revision_id,
             'number' => (int) $row->number,
@@ -148,17 +148,21 @@ class DocumentSearch
     }
 
     /** @param list<float|int> $vector
-     * @return list<object>
+     * @return list<\stdClass>
      */
-    private function postgresResults(Builder $query, array $vector, string $bonus, array $tokens): array
+    private function postgresResults(Builder $query, array $vector): array
     {
-        return $query->orderByRaw("(passage.embedding <=> CAST(? AS vector)) - ($bonus)", [
-            json_encode($vector, JSON_THROW_ON_ERROR), ...$tokens,
-        ])->orderBy('passage.id')->limit(12)->get()->all();
+        $query->selectRaw('passage.embedding <=> CAST(? AS vector) AS vector_distance', [
+            json_encode($vector, JSON_THROW_ON_ERROR),
+        ]);
+        $rows = DB::query()->fromSub($query, 'ranked_passages')
+            ->orderByRaw('vector_distance - exact_bonus')->orderBy('id')->limit(12)->get();
+
+        return array_values($rows->all());
     }
 
     /** @param list<float|int> $vector
-     * @return list<object>
+     * @return list<\stdClass>
      */
     private function localResults(Builder $query, array $vector): array
     {

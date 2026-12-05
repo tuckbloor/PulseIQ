@@ -81,7 +81,7 @@ class TrainingController extends Controller
             'revisions' => $revisions->map(fn (DocumentRevision $revision): array => [
                 'id' => $revision->id, 'number' => $revision->number, 'document' => $revision->document,
             ]),
-            'selectedRevision' => $selectedRevision?->id ?? 0,
+            'selectedRevision' => $selectedRevision === null ? 0 : $selectedRevision->id,
             'selectedDocument' => $selectedRevision?->controlled_document_id,
             'learner' => $learnerId,
             'filter' => $filter,
